@@ -1,0 +1,4 @@
+Method,n_stations,nMAE (%),nRMSE (%)
+Persistence,10,20.810 ± 4.629,29.705 ± 6.572
+SmartPersistence,10,12.836 ± 3.027,20.537 ± 4.681
+LGB,10,6.044 ± 1.779,10.809 ± 3.336

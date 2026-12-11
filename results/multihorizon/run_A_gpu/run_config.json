@@ -1,0 +1,101 @@
+{
+  "run_fp": "ad284bd12af5ca77302fae4588d60a49225c9e6efed95cdd458e8cd97dc72e40",
+  "version": "multihorizon_v1",
+  "data_fp": "59b7b938a501530510dbcf6b97b38812bbf37afa5e06ee6f18806cfe44bbff84",
+  "train_root_fp": "1c9e4b755b4aa3fa7dfe5a4bb50be2753e95ecb9b7f8ee8d5eeeaedcf105a0e2",
+  "bounds": [
+    [
+      "train",
+      null,
+      "2019-04-01"
+    ],
+    [
+      "val",
+      "2019-04-01",
+      "2019-04-15"
+    ],
+    [
+      "ngb",
+      "2019-04-15",
+      "2019-05-01"
+    ],
+    [
+      "calibration",
+      "2019-05-01",
+      "2019-05-15"
+    ],
+    [
+      "test",
+      "2019-05-15",
+      null
+    ]
+  ],
+  "kept_features": [
+    "nwp_globalirrad",
+    "nwp_directirrad",
+    "nwp_temperature",
+    "nwp_humidity",
+    "nwp_windspeed",
+    "nwp_winddirection",
+    "nwp_pressure",
+    "lmd_temperature",
+    "lmd_pressure",
+    "lmd_winddirection",
+    "lmd_windspeed"
+  ],
+  "future_nwp": [
+    "nwp_globalirrad",
+    "nwp_directirrad",
+    "nwp_temperature",
+    "nwp_humidity",
+    "nwp_windspeed",
+    "nwp_winddirection",
+    "nwp_pressure"
+  ],
+  "batch": 128,
+  "max_epochs": 40,
+  "patience": 7,
+  "lr": 0.001,
+  "ngb_estimators": 500,
+  "ngb_lr": 0.02,
+  "cs_model": "ineichen",
+  "cs_min": 50.0,
+  "lgb_last_steps": 16,
+  "lgb_params": {
+    "n_estimators": 3000,
+    "learning_rate": 0.03,
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "subsample": 1.0,
+    "colsample_bytree": 1.0,
+    "reg_lambda": 1.0,
+    "deterministic": true,
+    "force_row_wise": true,
+    "n_jobs": -1,
+    "verbose": -1,
+    "random_state": 0
+  },
+  "lgb_early_stop": 100,
+  "taus": [
+    0.05,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95
+  ],
+  "cqr_level": 0.9,
+  "min_group": 30,
+  "input_design": "past96_12ch+future_h_nwp7+future_flag; masked future entries=0 after scaling",
+  "library_versions": {
+    "torch": "2.14.1+cu130",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "pvlib": "0.16.1",
+    "ngboost": "0.6.1"
+  }
+}
