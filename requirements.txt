@@ -1,0 +1,11 @@
+# Versions used for the results in the paper (Google Colab)
+numpy
+pandas
+scipy
+scikit-learn==1.6.1
+torch==2.14.1   # notebooks 12-13 used torch 2.11.0
+lightgbm==4.6.0
+ngboost==0.6.1
+pvlib==0.16.1
+joblib
+matplotlib
